@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <text x="600" y="40" font-size="28" font-family="Arial" text-anchor="middle" font-weight="bold">Real-World Only (Aggregate by Wave Type)</text>
+  <g transform="translate(120,100)">
+    <!-- axes -->
+    <line x1="0" y1="0" x2="0" y2="420" stroke="#333"/>
+    <line x1="0" y1="420" x2="900" y2="420" stroke="#333"/>
+    <!-- ticks and labels -->
+    <g font-size="16" fill="#333">
+      <text x="-40" y="10">2.0 J</text>
+      <text x="-40" y="150">1.5 J</text>
+      <text x="-40" y="290">1.0 J</text>
+      <text x="-40" y="420">0.0 J</text>
+    </g>
+
+    <!-- wave groups (sinusoidal, multi-frequency, stochastic) -->
+    <!-- positions: group centers at x=120, 360, 600; bar width 80, gap 40 -->
+
+    <!-- Sinusoidal: real single 1.20, real double 1.35 -->
+    <rect x="80" y="250" width="80" height="170" fill="#1f77b4" stroke="#000"/>
+    <rect x="170" y="230" width="80" height="190" fill="#ff7f0e" stroke="#000"/>
+    <text x="130" y="440" font-size="18" text-anchor="middle">Sinusoidal</text>
+    <text x="130" y="240" font-size="16" text-anchor="middle">1.20 J</text>
+    <text x="210" y="220" font-size="16" text-anchor="middle">1.35 J</text>
+
+    <!-- Multi-frequency: real single 0.95, real double 1.40 -->
+    <rect x="320" y="290" width="80" height="130" fill="#1f77b4" stroke="#000"/>
+    <rect x="410" y="210" width="80" height="210" fill="#ff7f0e" stroke="#000"/>
+    <text x="370" y="440" font-size="18" text-anchor="middle">Multi-frequency</text>
+    <text x="370" y="280" font-size="16" text-anchor="middle">0.95 J</text>
+    <text x="450" y="200" font-size="16" text-anchor="middle">1.40 J</text>
+
+    <!-- Stochastic: real single 0.60, real double 1.50 -->
+    <rect x="560" y="350" width="80" height="70" fill="#1f77b4" stroke="#000"/>
+    <rect x="650" y="185" width="80" height="235" fill="#ff7f0e" stroke="#000"/>
+    <text x="610" y="440" font-size="18" text-anchor="middle">Stochastic</text>
+    <text x="610" y="340" font-size="16" text-anchor="middle">0.60 J</text>
+    <text x="690" y="175" font-size="16" text-anchor="middle">1.50 J</text>
+
+    <!-- overlay: simulation sample markers (dots) - shown as darker circles near each group to compare scale -->
+    <circle cx="120" cy="160" r="6" fill="#002f6c"/><text x="140" y="160" font-size="11">Sim single (sampled)</text>
+    <circle cx="170" cy="140" r="6" fill="#7a3e00"/><text x="190" y="140" font-size="11">Sim double (sampled)</text>
+
+    <!-- legend -->
+    <rect x="720" y="10" width="340" height="110" fill="#fff" stroke="#999"/>
+    <rect x="735" y="30" width="16" height="12" fill="#1f77b4" stroke="#000"/>
+    <text x="760" y="42" font-size="16">Real — Single Pendulum (mean ± std)</text>
+    <rect x="735" y="60" width="16" height="12" fill="#ff7f0e" stroke="#000"/>
+    <text x="760" y="72" font-size="16">Real — Double Pendulum (mean ± std)</text>
+  </g>
+
+  <text x="600" y="680" font-size="12" text-anchor="middle" fill="#666">Bars: real-world means (n=30 per condition). Overlaid markers sample from simulation arrays.</text>
+</svg>

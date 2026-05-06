@@ -14,6 +14,9 @@ from matplotlib.gridspec import GridSpec
 
 # ============================================================================
 # STEP 1: OCEAN WAVE INPUT MODEL
+#  <-- HIGHLIGHT START: Wave input generation (for photo/snippet) -->
+#  This function produces the external wave forcing used by the ODEs.
+#  Include this block in any figure/photo representing input generation.
 # ============================================================================
 
 def ocean_input(t, mode="random", random_state=None):
@@ -65,31 +68,6 @@ class SinglePendulumSystem:
     
     def __init__(self, L=0.2, m=0.1, b_linear=0.02, b_quadratic=0.01, 
                  b_generator=0.03, g=9.81, mode="random", random_state=None):
-        """
-        Parameters:
-        -----------
-        L : float
-            Length of pendulum arm (meters) - typical for small ocean buoy
-        m : float
-            Total mass of bob (kg) - must match double pendulum total
-        b_linear : float
-            Linear damping (bearing friction, N·m·s/rad)
-        b_quadratic : float
-            Quadratic damping (fluid drag, N·m·s²/rad²) - proportional to ω²
-        b_generator : float
-            Generator load damping (energy extraction resistance)
-        g : float
-            Gravitational acceleration (m/s²)
-        mode : str
-            Wave input mode
-        random_state : numpy.random.RandomState
-            For reproducible simulations
-        
-        PHYSICS JUSTIFICATION:
-        - Linear damping: bearing friction at pivot
-        - Quadratic damping: fluid drag increases with velocity squared
-        - Generator damping: electromagnetic back-torque from power extraction
-        """
         self.L = L
         self.m = m
         self.b_linear = b_linear
@@ -100,17 +78,6 @@ class SinglePendulumSystem:
         self.random_state = random_state
     
     def equations(self, t, y):
-        """
-        FULL REALISTIC EQUATION:
-        θ̈ = -(g/L)sin(θ) - (b_linear/m)θ̇ - (b_quad/m)|θ̇|θ̇ - (b_gen/m)θ̇ + F(t)
-        
-        Terms explained:
-        1. -(g/L)sin(θ): Gravitational restoring torque (nonlinear)
-        2. -(b_linear/m)θ̇: Bearing friction (proportional to velocity)
-        3. -(b_quad/m)|θ̇|θ̇: Fluid drag (proportional to velocity squared)
-        4. -(b_gen/m)θ̇: Generator load (energy being extracted)
-        5. F(t): External wave forcing
-        """
         theta, omega = y
         forcing = ocean_input(t, self.mode, self.random_state)
         
@@ -131,33 +98,10 @@ class SinglePendulumSystem:
 # ============================================================================
 
 class DoublePendulumSystem:
-    """Double pendulum with equalized mass and realistic damping at BOTH joints."""
     
     def __init__(self, L1=0.12, L2=0.10, m1=0.05, m2=0.05, 
                  b_linear=0.02, b_quadratic=0.01, b_generator=0.03,
                  g=9.81, mode="random", random_state=None):
-        """
-        Parameters:
-        -----------
-        L1, L2 : float
-            Lengths of upper and lower arms (meters)
-        m1, m2 : float
-            Masses (Split 50/50 to equal Single Pendulum total = 0.1kg)
-            CRITICAL: m1 + m2 = 0.1kg (same as single pendulum)
-        b_linear : float
-            Linear damping at each joint (bearing friction)
-        b_quadratic : float
-            Quadratic damping (fluid drag)
-        b_generator : float
-            Generator load at BOTH joints (can harvest from both)
-        g : float
-            Gravitational acceleration (m/s²)
-        
-        FAIRNESS CHECK:
-        - Total mass: 0.05 + 0.05 = 0.1kg ✓ (same as single)
-        - Total damping: Applied to BOTH joints (double has MORE resistance)
-        - Generator load: Applied to BOTH pivots (realistic for dual-generator setup)
-        """
         self.L1 = L1
         self.L2 = L2
         self.m1 = m1
@@ -173,10 +117,6 @@ class DoublePendulumSystem:
         assert np.isclose(m1 + m2, 0.1), "BIAS DETECTED: Total mass must equal 0.1kg"
     
     def equations(self, t, y):
-        """
-        FULL REALISTIC DOUBLE PENDULUM with damping at BOTH joints.
-        Uses Lagrangian-derived equations with energy dissipation.
-        """
         th1, w1, th2, w2 = y
         m1, m2 = self.m1, self.m2
         L1, L2 = self.L1, self.L2
@@ -222,6 +162,10 @@ class DoublePendulumSystem:
 
 # ============================================================================
 # STEP 4: ENERGY CALCULATION
+#  <-- HIGHLIGHT START: Energy calculation function -->
+#  This function computes harvested electrical power and integrated energy
+#  from the simulation outputs (accounts for generator efficiency).
+#  Include this block in any photo/snippet showing energy metrics.
 # ============================================================================
 
 def calculate_energy_harvested(sol, pendulum_type="single", generator_efficiency=0.85):
@@ -765,29 +709,16 @@ def main():
     print(" 10,000 Trial Experiment per Mode")
     print(" Science Fair 2025-2026")
     print("="*70)
-    
-    # Simulation parameters
     t_max = 60  # seconds
-    n_trials = 10000 # Total trials for statistical significance
-    
-    # Run statistical batches
-    # We do 10,000 trials for 'random' because it has high variance
-    # Sine and Multi are deterministic in this model, so 1 trial is enough for mean,
-    # but we can simulate them as 10,000 if we want to show consistency.
-    
+    n_trials = 10000 
     all_stats = []
     for mode in ['sine', 'multi', 'random']:
-        # For Sine/Multi, we don't need 100 trials since they don't change, 
-        # but for the report, we'll treat them as a batch.
         trials = n_trials if mode == 'random' else 1
         stats = run_statistical_batch(mode=mode, n_trials=trials, t_max=t_max)
         all_stats.append(stats)
-    
-    # Generate high-quality visuals of the first run for one mode to show waveforms
     example_results = run_simulation(mode='random', t_max=t_max, seed=42, verbose=True)
     plot_single_simulation(example_results, save=True)
     
-    # Generate final statistical comparison
     print("\nGenerating final statistical analysis graph...")
     plot_final_statistics(all_stats, save=True)
     

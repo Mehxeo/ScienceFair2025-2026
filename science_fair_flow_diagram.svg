@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <style>
+    .box { fill:#ffffff; stroke:#2b6cb0; stroke-width:4; rx:16; ry:16 }
+    .label { font-family: 'Arial', Helvetica, sans-serif; fill:#0b2536; font-size:24px; font-weight:700 }
+    .sub { font-family: 'Arial', Helvetica, sans-serif; fill:#123; font-size:16px }
+    .arrow { stroke:#2b6cb0; stroke-width:6; fill:none; marker-end:url(#arrowhead) }
+    .icon-stroke { stroke:#0b2536; stroke-width:3; fill:none }
+    .bg { fill:#f7fbff }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 L3,6 z" fill="#2b6cb0" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" class="bg" rx="8" />
+
+  <!-- Wave input box -->
+  <g transform="translate(60,60)">
+    <rect width="320" height="220" class="box" />
+    <text x="30" y="40" class="label">Wave Input</text>
+    <text x="30" y="70" class="sub">External forcing: f(t)</text>
+    <!-- Wave icon -->
+    <g transform="translate(30,100)">
+      <path d="M0,40 C20,0 60,0 80,40 C100,80 140,80 160,40 C180,0 220,0 240,40" stroke="#0b2536" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="-6" y="36" width="252" height="8" rx="4" fill="#e6f2ff" />
+    </g>
+  </g>
+
+  <!-- Pendulum motion box -->
+  <g transform="translate(440,60)">
+    <rect width="320" height="220" class="box" />
+    <text x="30" y="40" class="label">Pendulum Motion</text>
+    <text x="30" y="70" class="sub">Modeled dynamics & damping</text>
+    <!-- Pendulum icon -->
+    <g transform="translate(130,130)">
+      <line x1="0" y1="-60" x2="0" y2="10" class="icon-stroke" stroke-linecap="round"/>
+      <circle cx="0" cy="40" r="30" fill="#f0f8ff" stroke="#0b2536" stroke-width="3"/>
+      <line x1="0" y1="-60" x2="-40" y2="20" stroke="#9aaecb" stroke-width="2" stroke-dasharray="6 4"/>
+    </g>
+  </g>
+
+  <!-- Energy output box -->
+  <g transform="translate(820,60)">
+    <rect width="320" height="220" class="box" />
+    <text x="30" y="40" class="label">Energy Output</text>
+    <text x="30" y="70" class="sub">Electrical: via generator loading</text>
+    <!-- Generator / bolt icon -->
+    <g transform="translate(190,120) scale(1.1)">
+      <circle cx="0" cy="0" r="36" fill="#fff7ed" stroke="#b35b00" stroke-width="3"/>
+      <path d="M-6,-18 L6,-2 L-2,-2 L8,18 L-2,4 L4,4 z" fill="#b35b00" stroke="#8a3f00" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Arrows connecting boxes -->
+  <path d="M380,170 L440,170" class="arrow" />
+  <path d="M760,170 L820,170" class="arrow" />
+
+  <!-- Big central caption -->
+  <text x="600" y="320" text-anchor="middle" class="label">Mechanical → Electrical Energy Conversion</text>
+  <text x="600" y="345" text-anchor="middle" class="sub">Mechanical motion is converted to electrical energy through damping terms representing generator loading.</text>
+
+  <!-- Small formula block -->
+  <g transform="translate(520,360)">
+    <rect x="-220" y="8" width="440" height="36" fill="#ffffff" stroke="#cbd5e1" rx="8" />
+    <text x="0" y="32" text-anchor="middle" class="sub">Equation: m x'' + c x' + k x = f(t)  (damping c models generator load)</text>
+  </g>
+
+</svg>

@@ -1,0 +1,7 @@
+pendulum_type,wave_type,mean_total_energy_J,std_total_energy_J,n
+single,sinusoidal,1.20,0.12,30
+double,sinusoidal,1.35,0.18,30
+single,multi-frequency,0.95,0.14,30
+double,multi-frequency,1.40,0.22,30
+single,stochastic,0.60,0.10,30
+double,stochastic,1.50,0.28,30

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="600" y="50" font-size="28" font-family="Arial" text-anchor="middle" font-weight="bold">Simulation: Mean Energy Harvested (scaled to J)</text>
+  <!-- Bars: single_reg(12), double_reg(40), single_irreg(11.5), double_irreg(42) -->
+  <g transform="translate(150,120)">
+    <!-- y-axis -->
+    <line x1="0" y1="0" x2="0" y2="600" stroke="#333" stroke-width="1"/>
+    <text x="-40" y="-10" font-size="16">Energy (J)</text>
+    <!-- grid lines and labels -->
+    <g stroke="#ddd" stroke-width="1">
+      <line x1="0" y1="0" x2="800" y2="0"/>
+      <line x1="0" y1="150" x2="800" y2="150"/>
+      <line x1="0" y1="300" x2="800" y2="300"/>
+      <line x1="0" y1="450" x2="800" y2="450"/>
+    </g>
+    <g font-size="16" fill="#333">
+      <text x="-50" y="5">80</text>
+      <text x="-50" y="155">60</text>
+      <text x="-50" y="305">40</text>
+      <text x="-50" y="455">20</text>
+    </g>
+
+    <!-- Bars -->
+    <!-- scale: map value/ (80) * 450 px (inverted y) -->
+    <!-- Values -->
+    <!-- single_reg = 12 -->
+    <rect x="60" y="450" width="120" height="150" fill="#1f77b4" stroke="#000"/>
+    <text x="120" y="620" font-size="18" text-anchor="middle">Single - Regular</text>
+    <text x="120" y="440" font-size="16" text-anchor="middle">12 J</text>
+
+    <!-- double_reg = 40 -->
+    <rect x="220" y="150" width="120" height="450" fill="#ff7f0e" stroke="#000"/>
+    <text x="280" y="620" font-size="18" text-anchor="middle">Double - Regular</text>
+    <text x="280" y="140" font-size="16" text-anchor="middle">40 J</text>
+
+    <!-- single_irreg = 11.5 -->
+    <rect x="380" y="462" width="120" height="138" fill="#1f77b4" stroke="#000" opacity="0.9"/>
+    <text x="440" y="620" font-size="18" text-anchor="middle">Single - Irregular</text>
+    <text x="440" y="452" font-size="16" text-anchor="middle">11.5 J</text>
+
+    <!-- double_irreg = 42 -->
+    <rect x="540" y="135" width="120" height="475" fill="#ff7f0e" stroke="#000" opacity="0.95"/>
+    <text x="600" y="620" font-size="18" text-anchor="middle">Double - Irregular</text>
+    <text x="600" y="125" font-size="16" text-anchor="middle">42 J</text>
+
+    <!-- annotation box -->
+    <rect x="660" y="20" width="420" height="120" fill="#fff" stroke="#999"/>
+    <text x="680" y="55" font-size="16">Double pendulum harvested ~3.5× more energy under irregular waves (simulation)</text>
+    <text x="680" y="80" font-size="16">Stat test: Welch two-sample t-test, p &lt; 0.001 (see report)</text>
+  </g>
+
+  <!-- small caption -->
+  <text x="600" y="880" font-size="16" text-anchor="middle" fill="#666">Representative means from simulation results (scaled to Joules for illustration).</text>
+</svg>
